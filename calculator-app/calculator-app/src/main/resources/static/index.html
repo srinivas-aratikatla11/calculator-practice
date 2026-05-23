@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Demo Calculator</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER: Replace logo src to add your company logo -->
+  <header class="app-header">
+    <div class="logo-area">
+      <!-- TO ADD LOGO: <img src="/images/logo.png" alt="Logo" class="logo-img" /> -->
+      <span class="logo-text">⚡ CalcDemo</span>
+    </div>
+    <nav class="nav-links">
+      <a href="/">Calculator</a>
+      <a href="/api/calculator/health" target="_blank">Health</a>
+      <a href="https://github.com" target="_blank">GitHub</a>
+    </nav>
+  </header>
+
+  <!-- MAIN CALCULATOR -->
+  <main class="main-content">
+    <div class="card calculator-card">
+
+      <div class="card-header">
+        <h1>Calculator</h1>
+        <span class="version-badge">v1.0.0</span>
+      </div>
+
+      <!-- Display -->
+      <div class="display-area">
+        <div class="expression" id="expression">—</div>
+        <div class="result-display" id="resultDisplay">0</div>
+      </div>
+
+      <!-- Number Inputs -->
+      <div class="input-group">
+        <label>Number 1</label>
+        <input type="number" id="num1" placeholder="Enter first number" step="any"/>
+      </div>
+      <div class="input-group">
+        <label>Number 2</label>
+        <input type="number" id="num2" placeholder="Enter second number" step="any"/>
+      </div>
+
+      <!-- Operation Buttons -->
+      <div class="op-grid">
+        <button class="op-btn" onclick="calculate('add')" title="Addition">+ Add</button>
+        <button class="op-btn" onclick="calculate('subtract')" title="Subtraction">− Subtract</button>
+        <button class="op-btn" onclick="calculate('multiply')" title="Multiplication">× Multiply</button>
+        <button class="op-btn" onclick="calculate('divide')" title="Division">÷ Divide</button>
+        <button class="op-btn" onclick="calculate('power')" title="Exponent">^ Power</button>
+        <button class="op-btn op-clear" onclick="clearAll()">⌫ Clear</button>
+      </div>
+
+      <!-- Status/Error -->
+      <div class="status-bar" id="statusBar"></div>
+
+    </div>
+
+    <!-- History Card -->
+    <div class="card history-card">
+      <div class="card-header">
+        <h2>History</h2>
+        <button class="btn-small" onclick="clearHistory()">Clear</button>
+      </div>
+      <ul class="history-list" id="historyList">
+        <li class="empty-history">No calculations yet...</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <p>Demo Calculator &copy; 2025 | Built with Spring Boot + OpenJDK 21</p>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

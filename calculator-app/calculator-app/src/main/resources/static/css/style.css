@@ -1,0 +1,235 @@
+/* =============================================
+   DEMO CALCULATOR - STYLES
+   Easy to customize: change --primary-color
+   to rebrand the whole app instantly!
+   ============================================= */
+
+:root {
+  --primary-color: #4f46e5;    /* Change this to rebrand */
+  --primary-dark:  #3730a3;
+  --accent-color:  #10b981;
+  --danger-color:  #ef4444;
+  --bg-color:      #0f172a;
+  --card-bg:       #1e293b;
+  --card-border:   #334155;
+  --text-primary:  #f1f5f9;
+  --text-muted:    #94a3b8;
+  --input-bg:      #0f172a;
+  --radius:        12px;
+  --shadow:        0 4px 24px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- HEADER ---- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 40px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--card-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-area { display: flex; align-items: center; gap: 12px; }
+
+/* Uncomment/use when you add a real logo image */
+.logo-img  { height: 36px; width: auto; }
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  letter-spacing: -0.5px;
+}
+
+.nav-links { display: flex; gap: 24px; }
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text-primary); }
+
+/* ---- MAIN ---- */
+.main-content {
+  display: flex;
+  gap: 24px;
+  padding: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+/* ---- CARDS ---- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.calculator-card { flex: 1; min-width: 320px; }
+.history-card    { width: 280px; min-width: 240px; }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.card-header h1 { font-size: 1.5rem; font-weight: 700; }
+.card-header h2 { font-size: 1.1rem; font-weight: 600; }
+
+.version-badge {
+  background: var(--primary-color);
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* ---- DISPLAY ---- */
+.display-area {
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  text-align: right;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.expression {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  min-height: 20px;
+}
+
+.result-display {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--accent-color);
+  word-break: break-all;
+  transition: color 0.3s;
+}
+
+/* ---- INPUTS ---- */
+.input-group { margin-bottom: 14px; }
+.input-group label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.input-group input:focus { border-color: var(--primary-color); }
+
+/* ---- OPERATION BUTTONS ---- */
+.op-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.op-btn {
+  padding: 13px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.op-btn:hover  { background: var(--primary-dark); }
+.op-btn:active { transform: scale(0.97); }
+.op-clear      { background: var(--danger-color); }
+.op-clear:hover { background: #c53030; }
+
+/* ---- STATUS ---- */
+.status-bar {
+  font-size: 0.85rem;
+  min-height: 24px;
+  padding: 4px 0;
+  color: var(--danger-color);
+  text-align: center;
+}
+
+/* ---- HISTORY ---- */
+.btn-small {
+  background: transparent;
+  border: 1px solid var(--card-border);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-small:hover { border-color: var(--danger-color); color: var(--danger-color); }
+
+.history-list { list-style: none; }
+
+.history-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--card-border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.history-list li:last-child { border-bottom: none; }
+
+.history-item-result { color: var(--accent-color); font-weight: 600; }
+.empty-history { text-align: center; font-style: italic; }
+
+/* ---- FOOTER ---- */
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--card-border);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 700px) {
+  .main-content { padding: 16px; flex-direction: column; }
+  .history-card { width: 100%; }
+  .app-header   { padding: 12px 16px; }
+}
